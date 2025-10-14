@@ -1,6 +1,6 @@
-# SloGas
+# SiTransit
 
-SloGas is a React Native application for managing and tracking your vehicle-related activities.
+SiTransit is a React Native application for viewing live public transport vehicle locations in Slovenia.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ SloGas is a React Native application for managing and tracking your vehicle-rela
 1. Clone the repository:
 ```bash
 git clone [repository-url]
-cd SloGas
+cd SiTransit
 ```
 
 2. Install dependencies:

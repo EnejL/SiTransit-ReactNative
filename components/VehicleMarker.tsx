@@ -1,6 +1,6 @@
 import React from 'react';
 import { Marker } from 'react-native-maps';
-import { MaterialIcons } from '@expo/vector-icons';
+import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Vehicle } from '../../store/vehicleStore';
 
 type VehicleMarkerProps = {
@@ -14,9 +14,13 @@ const VehicleMarker = ({ vehicle }: VehicleMarkerProps) => {
         latitude: vehicle.latitude,
         longitude: vehicle.longitude,
       }}
-      title={`Vehicle ID: ${vehicle.id}`}
+      title={vehicle.publishedLineName ? String(vehicle.publishedLineName) : `Vehicle ID: ${vehicle.id}`}
     >
-      <MaterialIcons name="directions-bus" size={24} color="blue" />
+      {vehicle.type === 'train' ? (
+        <MaterialCommunityIcons name="train" size={24} color="purple" />
+      ) : (
+        <MaterialIcons name="directions-bus" size={24} color="blue" />
+      )}
     </Marker>
   );
 };

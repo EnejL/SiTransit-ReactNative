@@ -1,7 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity, Platform } from 'react-native';
 import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
-import { useVehicleData } from '../../hooks/useVehicleData';
+import { useVehicleData, REFETCH_INTERVAL } from '../../hooks/useVehicleData';
 import { useVehicleStore } from '../../store/vehicleStore';
 import VehicleMarker from '../../components/VehicleMarker';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -9,7 +9,7 @@ import { t } from '../../utils/i18n';
 
 const MapScreen = () => {
   useVehicleData(); // Hook to fetch and update vehicle data
-  const { vehicles, loading, error } = useVehicleStore();
+  const { vehicles, loading, error, lastUpdated } = useVehicleStore();
   const mapRef = useRef<MapView>(null);
 
   const sloveniaRegion: Region = {
@@ -20,6 +20,20 @@ const MapScreen = () => {
   };
 
   const [region, setRegion] = useState<Region>(sloveniaRegion);
+  const [secondsRemaining, setSecondsRemaining] = useState(Math.floor(REFETCH_INTERVAL / 1000));
+
+  // countdown tied to lastUpdated
+  useEffect(() => {
+    if (!lastUpdated) return;
+    setSecondsRemaining(Math.floor(REFETCH_INTERVAL / 1000));
+  }, [lastUpdated]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSecondsRemaining((s) => (s > 0 ? s - 1 : Math.floor(REFETCH_INTERVAL / 1000)));
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const recenterMap = () => {
     mapRef.current?.animateToRegion(sloveniaRegion, 300);
@@ -78,6 +92,9 @@ const MapScreen = () => {
         <TouchableOpacity style={styles.zoomButton} onPress={zoomOut}>
           <MaterialIcons name="remove" size={24} color="#000" />
         </TouchableOpacity>
+      </View>
+      <View style={styles.countdownContainer} pointerEvents="none">
+        <Text style={styles.countdownText}>{t ? t('next_refresh_in') : 'Next refresh in'} {secondsRemaining}s</Text>
       </View>
     </View>
   );
@@ -140,6 +157,20 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
+  },
+  countdownContainer: {
+    position: 'absolute',
+    top: 10,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+  countdownText: {
+    backgroundColor: 'rgba(255,255,255,0.9)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    fontWeight: '600',
   },
 });
 
