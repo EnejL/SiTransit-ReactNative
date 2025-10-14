@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "title": "Settings",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "language": "Language",
+    "languageSl": "Slovenian",
+    "languageEn": "English"
+  },
+  "map": {
+    "recenter": "Re-center",
+    "vehicles": "Vehicles"
+  }
+}

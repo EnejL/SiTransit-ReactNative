@@ -1,7 +1,7 @@
 export default {
   "expo": {
-    "name": "SloGas",
-    "slug": "slogas",
+    "name": "SiTransit",
+    "slug": "sitransit",
     "version": "1.0.0", 
     "orientation": "portrait",
     "icon": "./assets/app-icon-ios.png",
@@ -12,25 +12,20 @@ export default {
     },
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "scheme": "com.enejlicina.slogas",
+    "scheme": "com.enejlicina.sitransit",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.enejlicina.slogas",
+      "bundleIdentifier": "com.enejlicina.sitransit",
       "deploymentTarget": "15.1",
       "associatedDomains": ["applinks:verify.enejlicina.com"],
-      "buildNumber": "3",
+      "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      },
-      "googleServicesFile": "./GoogleService-Info.plist",
-      "config": {
-        "googleMapsApiKey": "AIzaSyCB7pakhzxdYuzfvZbMrcHJ7jcuZmVFprA"
       }
     },
     "android": {
-      "package": "com.enejlicina.slogas",
-      "versionCode": 3,
-      "googleServicesFile": "./google-services.json",
+      "package": "com.enejlicina.sitransit",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app-icon-android.png",
         "backgroundColor": "#FFFFFF"
@@ -38,34 +33,22 @@ export default {
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
-      ],
-      "config": {
-        "googleMaps": {
-          "apiKey": "AIzaSyCB7pakhzxdYuzfvZbMrcHJ7jcuZmVFprA"
-        }
-      }
+      ]
     },
 
     "plugins": [
       [
-        "expo-location",
-        {
-          "locationAlwaysAndWhenInUsePermission": "We need your location to show nearby petrol stations and calculate distances.",
-          "locationAlwaysPermission": "We need your location to show nearby petrol stations and calculate distances.",
-          "locationWhenInUsePermission": "We need your location to show nearby petrol stations and calculate distances."
-        }
+        "expo-router"
       ],
       [
-        "@react-native-google-signin/google-signin",
+        "expo-location",
         {
-          "ios": {
-            "reversedClientId": "com.googleusercontent.apps.130352948782-s3sa4o899noegmhnjh6sofe898ieqgaf"
-          }
+          "locationAlwaysAndWhenInUsePermission": "We need your location to show your position on the map.",
+          "locationAlwaysPermission": "We need your location to show your position on the map.",
+          "locationWhenInUsePermission": "We need your location to show your position on the map."
         }
       ],
-      '@react-native-firebase/app',
-      '@react-native-firebase/auth',
-      "expo-apple-authentication",
+      "expo-localization",
       [
         "expo-build-properties",
         {

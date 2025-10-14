@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "title": "Nastavitve",
+    "privacy": "Politika zasebnosti",
+    "terms": "Pogoji uporabe",
+    "language": "Jezik",
+    "languageSl": "Slovenščina",
+    "languageEn": "Angleščina"
+  },
+  "map": {
+    "recenter": "Centriraj",
+    "vehicles": "Vozila"
+  }
+}
