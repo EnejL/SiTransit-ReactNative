@@ -4,7 +4,7 @@ import { useVehicleStore } from '../store/vehicleStore';
 import type { Vehicle } from '../store/vehicleStore';
 import { getAccessToken, fetchSiriVehicleMonitoring } from '../services/api';
 
-export const REFETCH_INTERVAL = 30000; // 30 seconds
+export const REFETCH_INTERVAL = 120000; // 120 seconds
 
 export const useVehicleData = () => {
   const { accessToken } = useAuthStore();
@@ -14,13 +14,18 @@ export const useVehicleData = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
+        // Try to get a token if we don't have one, but don't fail if it doesn't work
         let token = accessToken;
         if (!token) {
-          token = await getAccessToken();
+          try {
+            token = await getAccessToken();
+          } catch (error) {
+            console.log('[useVehicleData] Could not get access token, will try with Basic auth');
+          }
         }
 
-        if (token) {
-          const siri = await fetchSiriVehicleMonitoring();
+        // Fetch regardless of token status - API interceptor will add auth
+        const siri = await fetchSiriVehicleMonitoring();
           // Attempt to map SIRI response to Vehicle[]
           // Path example: ServiceDelivery.VehicleMonitoringDelivery.VehicleActivity[]
           const delivery = siri?.ServiceDelivery || siri?.['siri:ServiceDelivery'] || siri;
@@ -60,13 +65,14 @@ export const useVehicleData = () => {
             };
           }).filter((v: any) => Number.isFinite(v.latitude) && Number.isFinite(v.longitude));
 
-          setVehicles(vehicles);
-          // mark last updated time
-          useVehicleStore.getState().setLastUpdated(Date.now());
-        }
+        setVehicles(vehicles);
+        // mark last updated time
+        useVehicleStore.getState().setLastUpdated(Date.now());
       } catch (error) {
         setError('Failed to fetch vehicle data.');
         console.error(error);
+      } finally {
+        setLoading(false);
       }
     };
 

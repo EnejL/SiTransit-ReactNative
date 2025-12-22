@@ -86,6 +86,12 @@ api.interceptors.request.use(
     const { accessToken } = useAuthStore.getState();
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
+    } else if (API_USERNAME && API_PASSWORD) {
+      // Fallback to HTTP Basic authentication
+      config.auth = {
+        username: API_USERNAME,
+        password: API_PASSWORD,
+      };
     }
     return config;
   },
